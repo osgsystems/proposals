@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Plan — Moorestown Spine Sports &amp; Wellness</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#16181d; --muted:#5f6672; --line:#e3e6ec;
+    --card:#f7f8fa; --accent:#1f5eff; --warn:#b4520a; --warnbg:#fff6ec;
+    --good:#0d7a4f; --goodbg:#eefaf4; --danger:#b3261e; --dangerbg:#fdeeed;
+    --hi:#3b2a6b; --hibg:#f3f0fc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1115; --fg:#e9ecf1; --muted:#9aa3b2; --line:#262b34;
+      --card:#171a21; --accent:#6c9bff; --warn:#e8a765; --warnbg:#2a1f13;
+      --good:#5fd6a4; --goodbg:#0f241c; --danger:#ff8a80; --dangerbg:#2a1512;
+      --hi:#c3b5f5; --hibg:#1b1830;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  h2{scroll-margin-top:14px}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:860px;margin:0 auto;padding:26px 18px 90px}
+  h1{font-size:26px;line-height:1.22;margin:0 0 6px;letter-spacing:-.022em}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+     margin:40px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 7px;letter-spacing:-.012em}
+  h4{font-size:15px;margin:16px 0 5px;letter-spacing:-.005em}
+  p{margin:0 0 11px} ul{margin:7px 0 13px;padding-left:20px} li{margin:0 0 7px}
+  ol{margin:7px 0 13px;padding-left:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:0 0 13px}
+  .flag{background:var(--warnbg);border:1px solid var(--warn);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+  .flag b{color:var(--warn)}
+  .win{background:var(--goodbg);border:1px solid var(--good);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+  .win b{color:var(--good)}
+  .stop{background:var(--dangerbg);border:1px solid var(--danger);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+  .stop b{color:var(--danger)}
+  .note{background:var(--hibg);border:1px solid var(--hi);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+  .note b{color:var(--hi)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 16px}
+  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+     padding:0 10px 7px 0;border-bottom:1px solid var(--line);font-weight:600}
+  td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .kv td:first-child{color:var(--muted);width:38%}
+  blockquote{margin:12px 0;padding:2px 0 2px 15px;border-left:3px solid var(--accent);
+    font-size:16px;color:var(--fg)}
+  blockquote cite{display:block;font-size:13.5px;color:var(--muted);font-style:normal;margin-top:5px}
+  .pillar{border:1px solid var(--line);border-radius:14px;padding:2px 18px 14px;margin:0 0 16px;background:var(--card)}
+  .pnum{display:inline-block;background:var(--accent);color:#fff;border-radius:7px;
+        font-size:11.5px;font-weight:700;padding:3px 9px;margin:16px 0 0;letter-spacing:.05em}
+  @media (prefers-color-scheme: dark){ .pnum{color:#0f1115} }
+  .price{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 8px}
+  .tier{flex:1 1 230px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+  .tier.rec{border:2px solid var(--accent)}
+  .tier .name{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+  .tier .amt{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
+  .tier .amt small{font-size:14px;font-weight:400;color:var(--muted)}
+  .tier .setup{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .tier ul{font-size:14px;padding-left:18px;margin:8px 0 0} .tier li{margin:0 0 5px}
+  .tier table.kv{font-size:13px}
+  .tier table.kv td{padding:7px 6px 7px 0;line-height:1.4}
+  .tier table.kv td:first-child{width:57%;padding-right:9px}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;
+    letter-spacing:.06em;padding:2px 8px;border-radius:5px;margin-left:7px;vertical-align:2px}
+  @media (prefers-color-scheme: dark){ .badge{color:#0f1115} }
+  small{color:var(--muted);font-size:13.5px}
+  a{color:var(--accent)}
+  .src{font-size:13px;color:var(--muted)} .src a{color:var(--muted)}
+  hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+  .summary{border:2px solid var(--accent);border-radius:14px;padding:6px 20px 18px;margin:18px 0 8px;background:var(--card)}
+  .summary h3{font-size:15px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .summary .one{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.4;margin:16px 0 4px}
+  .summary ul{margin:6px 0 10px;padding-left:19px;font-size:15px}
+  .summary li{margin:0 0 5px}
+  .summary .figs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+  .summary .fig{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--bg)}
+  .summary .fig .n{font-size:20px;font-weight:700;letter-spacing:-.02em;display:block}
+  .summary .fig .l{font-size:12.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.4}
+  .done{display:block;margin-top:7px;font-size:13px;color:var(--good);font-weight:600}
+  .mono td:not(:first-child){font-variant-numeric:tabular-nums}
+  .brandbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding:0 0 18px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+  .brandbar .side{display:flex;align-items:center;gap:13px;min-height:58px}
+  .brandbar .lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;
+    white-space:nowrap}
+  .brandbar img{max-height:52px;width:auto;display:block}
+  .brandbar img.osglogo{max-height:58px}
+  .logo-dark{display:none}
+  .brandbar .fb::after{content:"Moorestown Spine Sports & Wellness";font-weight:700;letter-spacing:-.01em;font-size:15.5px}
+  @media (prefers-color-scheme: dark){ .logo-light{display:none} .logo-dark{display:block} }
+  @media (max-width:560px){ .brandbar{gap:10px} .brandbar img{max-height:40px} .brandbar img.osglogo{max-height:44px} .brandbar .lbl{font-size:9px} }
+  .nav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 6px}
+  .nav a{display:inline-block;font-size:12.5px;text-decoration:none;border:1px solid var(--line);
+    border-radius:999px;padding:5px 12px;color:var(--muted);background:var(--card)}
+  .nav a:hover{border-color:var(--accent);color:var(--accent)}
+  .nav a.hot{border-color:var(--accent);color:var(--accent);font-weight:600}
+  details{border:1px solid var(--line);border-radius:11px;background:var(--card);padding:0 15px;margin:0 0 11px}
+  details[open]{padding-bottom:6px}
+  summary{cursor:pointer;padding:12px 0;font-size:14.5px;font-weight:600;letter-spacing:-.005em;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";display:inline-block;width:17px;color:var(--accent);font-weight:700}
+  details[open] summary::before{content:"\2212"}
+  details p,details ul,details table{font-size:14.5px}
+  details>*:not(summary){margin-top:0}
+  .glance{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 18px}
+  .gl{flex:1 1 150px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;
+      padding:11px 13px;background:var(--card)}
+  .gl b{display:block;font-size:14px;letter-spacing:-.01em;margin-bottom:3px}
+  .gl span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+  .calc{border:2px solid var(--accent);border-radius:14px;padding:4px 18px 18px;margin:16px 0;background:var(--card)}
+  .calc h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 9px;
+     padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+  .fld{flex:1 1 165px}
+  .fld label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;line-height:1.35;min-height:33px}
+  .fld input{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);
+     border-radius:8px;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}
+  .fld input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .out{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+  .ob{flex:1 1 180px;border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:var(--bg)}
+  .ob .n{display:block;font-size:23px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+  .ob .l{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .ob.hi{border:2px solid var(--good)} .ob.hi .n{color:var(--good)}
+  .warnrow{font-size:13px;color:var(--warn);margin:9px 0 0;font-weight:600}
+  .cta{border:2px solid var(--accent);border-radius:16px;padding:6px 22px 22px;margin:20px 0 8px;background:var(--card)}
+  .cta .q{font-size:23px;font-weight:700;letter-spacing:-.022em;margin:20px 0 6px;line-height:1.28}
+  .pick{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+  .pk{flex:1 1 200px;border:2px solid var(--accent);border-radius:12px;padding:14px 15px;background:var(--bg);
+      text-decoration:none;color:var(--fg);display:flex;flex-direction:column;transition:background .12s,box-shadow .12s}
+  a.pk:hover{background:var(--card);box-shadow:0 2px 10px rgba(31,94,255,.16)}
+  a.pk .d{color:var(--muted)}
+  a.pk::after{content:"See the full breakdown in section 9 \2192";display:block;margin-top:auto;padding-top:11px;
+      font-size:12px;font-weight:600;color:var(--accent)}
+  .pk .t{font-size:15px;font-weight:700;letter-spacing:-.01em;display:block;margin-bottom:4px}
+  .pk .d{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+  .lead{font-size:17.5px;line-height:1.55}
+  .big{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:14px 0 10px}
+  .klara{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 15px 12px;margin:12px 0}
+  .klara .kh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:11px}
+  .kmsg{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--fg);max-width:76%;margin-bottom:10px}
+  .kmsg .who{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .kauto{background:var(--warnbg);border:1px solid var(--warn);border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.55;color:var(--fg);display:grid;grid-template-columns:18px 1fr;gap:9px}
+  .kauto .wi{color:var(--warn);font-size:15px;line-height:1.3}
+  .kthen{margin-top:11px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--danger)}
+  @media print{
+    .nav{display:none}
+    body{font-size:11.5pt;line-height:1.42}
+    .wrap{max-width:none;padding:0}
+    details{border:1px solid #ccc}
+    details>*:not(summary){display:block !important}
+    .card,.flag,.win,.stop,.note,.pillar,.tier,.summary,.cta,.calc,table,blockquote{break-inside:avoid;page-break-inside:avoid}
+    h2{break-after:avoid;page-break-after:avoid}
+    a{text-decoration:none}
+    .calc input{border:1px solid #999}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="brandbar">
+  <div class="side">
+    <span class="lbl">Prepared&nbsp;by</span>
+    <img class="osglogo" src="data:image/png;base64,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" alt="OSG Systems — Optimize. Scale. Grow.">
+  </div>
+  <div class="side">
+    <span class="lbl">Prepared&nbsp;for</span>
+    <span class="logo-light"><img src="https://msswnj.com/wp-content/themes/vlm/images/logo.png"
+         alt="Moorestown Spine Sports &amp; Wellness" onerror="this.style.display='none';this.parentNode.classList.add('fb')"></span>
+    <span class="logo-dark"><img src="https://msswnj.com/wp-content/uploads/2023/05/whiteMoorestown-Logo-2.png"
+         alt="Moorestown Spine Sports &amp; Wellness" onerror="this.style.display='none';this.parentNode.classList.add('fb')"></span>
+  </div>
+</div>
+
+<h1>Filling the Schedule with Cash-Pay Patients</h1>
+<p class="sub"><b>A growth plan for Moorestown Spine Sports &amp; Wellness</b><br>
+Prepared for Dr. Malini Khanna and Jennifer · Thursday, August 20, 2026, 2:00 PM ET<br>
+Jacob Grant · OSG Systems</p>
+
+<div class="nav">
+<a href="#s1">1 · What I heard</a><a href="#s2">2 · The $100 vs $1,500</a><a href="#s3">3 · Why the last two failed</a>
+<a href="#s4" class="hot">4 · The five pillars</a><a href="#s5">5 · Timeline</a><a href="#s6">6 · What I need</a>
+<a href="#s7" class="hot">7 · Compliance</a><a href="#s8" class="hot">8 · What it's worth + calculator</a>
+<a href="#s9">9 · Options</a><a href="#s10">10 · Free findings</a><a href="#s11">11 · Next step</a>
+</div>
+
+<div class="note"><b>How to read this.</b> The box below is the whole plan on one page — read that if you read nothing else. Sections 1–3 are what I heard and what I think it means. Sections 4–6 are the actual build. Section 7 is the part no other firm will hand you, and it directly answers the question you raised about discounts. Section 8 is what the opportunity is worth, with a live calculator you can drive yourself. Section 9 is where you choose a starting point. <b>Every number I use is either yours or published, and every assumption is labeled so you can correct it live.</b></div>
+
+<div class="summary">
+<h3>The whole plan on one page</h3>
+
+<p class="one">You asked for one thing: <i>"a full schedule of cash pay patients."</i> This is the system that produces it.</p>
+
+<h3>What's actually wrong</h3>
+<ul>
+<li><b>Nothing answers after 5 PM</b> — 63½ straight hours a week, including the weekend your weekend warriors get hurt on.</li>
+<li><b>The out-of-network objection only gets answered if Jen says it out loud</b>, by phone, during office hours.</li>
+<li><b>Nothing is tracked</b> — not the talks, not the referrers, not the newsletter, not a single lead.</li>
+<li><b>Dr. Chekemian is staffed for 45 visits a week and doing 24–30</b> on the three days she already works.</li>
+</ul>
+
+<h3>What gets built — five pillars</h3>
+<ul>
+<li><b>1 · Capture</b> — after-hours and weekend intake that actually answers the insurance question, then books. Under a signed BAA.</li>
+<li><b>2 · Convert</b> — a cost estimator that makes out-of-network the reason they choose you, working at 9 PM on a Sunday.</li>
+<li><b>3 · Attract</b> — Meta, Google search, AI answer visibility, and a referral engine that closes the loop with the doctor who sent the patient.</li>
+<li><b>4 · Retain</b> — the 2,500-person list, reactivation, and reviews weighted to Dr. Chekemian.</li>
+<li><b>5 · Measure</b> — one page every Monday: spend, leads, booked, cost per booked patient, by channel.</li>
+</ul>
+
+<h3>The size of the opportunity</h3>
+<div class="figs">
+<div class="fig"><span class="n">15–21</span><span class="l">Visits a week Dr. Chekemian is staffed for and not delivering</span></div>
+<div class="fig"><span class="n">~860</span><span class="l">Visits a year the practice is equipped to deliver and doesn't</span></div>
+<div class="fig"><span class="n">63½ hrs</span><span class="l">Every week with nobody answering — Friday 5 PM to Monday 8:30</span></div>
+<div class="fig"><span class="n">15×</span><span class="l">What a strong out-of-network plan pays against Medicare, your figure</span></div>
+</div>
+
+<h3>What I need from you</h3>
+<ul>
+<li><b>90 minutes, once</b> — recorded, in your voice. Everything gets written from it.</li>
+<li><b>30 minutes with Jen</b>, access to the accounts, and one decision on the daily ad cap.</li>
+<li><b>15 minutes a week</b> after that. You can hand it entirely to Jen.</li>
+</ul>
+
+<h3>How this works, in one line</h3>
+<p style="margin-bottom:2px">Your ad accounts stay in your name and on your card. You set the caps. Nothing launches without your approval. One report every Monday, good news or bad. <b>90 days, then month to month.</b></p>
+</div>
+
+<h2 id="s1">1. What I heard you say</h2>
+
+<p>Before I show you anything, I want to prove I was listening. These are your words, not my summary of them.</p>
+
+<blockquote>"Our biggest pain points are recruiting the type of patients we want to see."<cite>On why we were on the call at all</cite></blockquote>
+
+<blockquote>"Our concierge to insurance is 80 to 20, and we kind of want to flip that to 20 to 80."<cite>The actual goal, stated as a ratio</cite></blockquote>
+
+<blockquote>"A Medicare will pay $100, their insurance will pay $1,500. Out of network."<cite>The economics that make the whole thing worth doing</cite></blockquote>
+
+<blockquote>"I don't want to be busy. I want a business. I don't want to be busy with insurance-based patients. I'm over it."<cite>The line I wrote down twice</cite></blockquote>
+
+<blockquote>"I don't have time to work on that, because I'm trying to see patients and market so that we can keep the lights on. Therefore I'm too busy to build out the whole recovery thing."<cite>The catch-22 — and the reason this plan exists</cite></blockquote>
+
+<p>And when I asked what one thing you'd fix with a magic wand:</p>
+
+<blockquote>"A full schedule of cash pay patients. No nonsense with the authorizations, insurance, nothing. That's it."<cite>Dr. Khanna, August 13</cite></blockquote>
+
+<p><b>So that is the only thing this plan is designed to do.</b> Not followers. Not impressions. Not a rebrand. A full schedule of cash-pay and strong out-of-network patients aged 25–55, and Dr. Chekemian working five days instead of three.</p>
+
+<h3>The three specific problems, in your words</h3>
+
+<table>
+<tr><th style="width:32%">You said</th><th>What it actually is</th></tr>
+<tr><td>"They hear we're out of network, or they hear we collect up front, and get scared off."</td><td><b>A conversion problem.</b> You lose roughly 10% at the moment of contact, and only about 1 in 5 of those come back. Your counter-argument is genuinely strong — but only Jen can deliver it, only by phone, and only during office hours.</td></tr>
+<tr><td>"We're just kind of tracking mentally, not really on paper."</td><td><b>A measurement problem.</b> You give a talk a month and you don't know if it converts. You have 2,500 people on a newsletter and you know the open rate but not the outcome. You can't tell which referring physician is worth a thank-you.</td></tr>
+<tr><td>"It goes well for a while, and it just kind of drops off, and then we will call them again and be like, hey, don't forget about us."</td><td><b>A retention problem — on your best channel.</b> Physician referrals are your #1 source and they decay, because nothing systematically closes the loop with the person who sent the patient.</td></tr>
+</table>
+
+<h3>All of that in one paragraph</h3>
+
+<div class="card"><p style="margin-bottom:0">The practice runs on two channels — physician referrals and word of mouth — that you don't control, can't measure, and that deliver disproportionately the Medicare patient you're trying to move away from. Outside office hours nothing captures the people who find you. Nothing follows up with the ones who ask a question and don't book. Nothing brings back the ones who got better and left. The result is a second physician with open capacity, a payer mix pointing the wrong way, and no instrument panel to tell you which of the things you're <em>already doing</em> is worth doing more of.</p></div>
+
+<p><b>Note what that paragraph does not say.</b> It doesn't say the practice is broken — it's profitable, it's well-reviewed, and it's growing on referrals alone, which is the hardest way to grow. It says the growth you have is <em>unsteerable</em>. This plan is about putting a steering wheel on it.</p>
+
+<h2 id="s2">2. The number this plan is built around</h2>
+
+<p class="big">$100 versus $1,500.</p>
+
+<p>You told me Medicare pays about $100 for work that a good out-of-network commercial plan pays about $1,500 for. Ten to fifteen times. That single ratio is why this is worth doing and why it's worth doing properly.</p>
+
+<p>It means the plan does not have to move a large number of people. It has to move a small number of <em>the right</em> people. One out-of-network new-patient episode is worth roughly what fifteen Medicare episodes are worth. So the entire strategy is a targeting and qualification strategy, not a volume strategy.</p>
+
+<p>It also reframes the ad spend conversation. When someone tells you they spent $2,500 on Google Ads and got nothing, the correct reaction is not "ads don't work." It's "$2,500 is under two out-of-network patients." The problem was never the channel. It was that there was no targeting, no funnel, no tracking, and nobody asked you first.</p>
+
+<div class="win"><p><b>The seasonal window is real, and you're the one who identified it.</b> You said it yourself: <i>"talk to me in September, it should bump up… when the fall hits and everybody slows down, kids go back to school, everybody's back in routine — you know what, I've been dealing with this shoulder all summer, I think it's time to get it treated."</i> That is a demand curve you described from ten years of watching it. This plan is built backwards from it: signed late August, built through September, live and optimizing into the strongest quarter you have.</p>
+<p style="margin-bottom:0">Every week we wait is a week of that curve we spend building instead of selling into.</p></div>
+
+<h2 id="s3">3. Why the last two didn't work — and what's structurally different here</h2>
+
+<p>You've been burned twice. I'm not going to ask you to trust me because I say so. I'm going to show you the mechanism that failed each time and the specific control that prevents it.</p>
+
+<table>
+<tr><th style="width:30%">What happened</th><th style="width:34%">Why it happened</th><th>The control</th></tr>
+<tr><td><b>$500/day of Google Ads you never approved</b>, running Thursday through Monday because he didn't return your calls.</td><td>He controlled the ad account. You had no spend cap, no approval gate, and no kill switch.</td><td><b>The ad account is created in your name and charged to your card.</b> I never touch your money. Hard daily caps set at the platform. Nothing goes live without your written approval. You can pause everything yourself from your phone in ten seconds, and I'll show you how on day one.</td></tr>
+<tr><td><b>$250–300/month of "SEO"</b> with no explanation of what you were buying.</td><td>No reporting. No defined deliverable. No baseline.</td><td><b>A one-page report every Monday</b> — spend, leads, booked, source, cost per booked patient — whether the news is good or bad. If a channel isn't working I'll tell you before you ask.</td></tr>
+<tr><td><b>Six to eight months of LinkedIn outreach</b> that harassed the wrong people, from your own account, and produced zero patients.</td><td>Wrong channel and wrong audience. LinkedIn reaches people at work, in a professional mindset — not someone deciding what to do about a shoulder.</td><td><b>LinkedIn is out.</b> It is the wrong place to reach a 42-year-old with a herniated disc, and it is expensive per click for the privilege. Budget goes to Meta and Google search instead.</td></tr>
+<tr><td><b>Your own Meta test:</b> 12,000 views, 6,875 reached, 326 clicks to your Facebook page, 3 followers, 0 patients.</td><td>No funnel. The ad's destination was your Facebook page. There was nowhere for an interested person to <em>go</em>.</td><td><b>Every ad points at a qualification funnel</b>, not a page. And your instinct was right — "Experienced Physicians, Convenient Care" outperforming the photo ad tells you people respond to the promise, not the portrait.</td></tr>
+</table>
+
+<div class="win"><b>What you're already doing right, and we won't change.</b> Sheena answering Tuesday through Friday, in <em>and</em> out of the office, with no phone tree and a callback on every miss. A 5-star Google presence you personally keep up with. A fully published cash price list — which is genuinely rare in this specialty and is one of the most valuable assets you own. Same-week access against a six-week backlog at the big groups. Physician-only care with no PA or NP handoff. <b>None of that gets touched.</b> Everything in this plan sits <em>in front of</em> those things to get more of the right people to them.</div>
+
+<h2 id="s4">4. The system — five pillars</h2>
+
+<p>You said it best: <i>"we've tried a lot of piecemeals of what you've discussed. We've tried this, we've tried that… I think hopefully you'll help us just put it together."</i></p>
+
+<p>That's exactly right. Most of these pieces exist in your practice already, disconnected. A funnel with no tracking leaks. Tracking with no follow-up is a spreadsheet. Follow-up with no offer gets a 0% click rate — which is precisely what your newsletter is telling you right now. <b>The system is the point.</b></p>
+
+<div class="glance">
+<div class="gl"><b>1 · Capture</b><span>Nobody who wants in gets turned away — including at 9 PM on a Saturday.</span></div>
+<div class="gl"><b>2 · Convert</b><span>Out-of-network becomes the reason they choose you, not the reason they leave.</span></div>
+<div class="gl"><b>3 · Attract</b><span>Meta, Google, AI answers, and your referral partners — fixed, not replaced.</span></div>
+<div class="gl"><b>4 · Retain</b><span>2,500 people who open your email and have nothing worth clicking.</span></div>
+<div class="gl"><b>5 · Measure</b><span>One page every Monday. You never take anyone's word again.</span></div>
+</div>
+
+<div class="pillar">
+<span class="pnum">PILLAR 1</span>
+<h3>Capture — nobody who wants in gets turned away</h3>
+
+<p>You gave me the scenario yourself when I asked what happens at 6:10 PM when someone with Blue Cross wants an appointment tomorrow. Your answer: <i>"No one."</i> Klara says thanks, we'll pass it to the team, and you catch it when you come in early the next morning.</p>
+
+<p><b>So I tested it myself.</b> On the evening of August 19 I sent a message to your line as a prospective patient would, asking about the single highest-margin service you offer. Here is exactly what came back:</p>
+
+<div class="klara">
+  <div class="kh"><span>Klara · your line · sent by me as a test</span><span>Aug 19, 4:47 PM</span></div>
+  <div class="kmsg"><span class="who">Inbound</span>do you guys do PRP</div>
+  <div class="kauto"><span class="wi">&#9888;</span><span>This is a confirmation that your message has been received. Someone from our office will be in touch. If this is an emergency, please dial 911.</span></div>
+  <div class="kthen">— and that is the entire automated response —</div>
+</div>
+
+<p><b>And then, the next morning at 8:00 AM, I did get something back — but it wasn't an answer.</b> It was a notification telling me I had a new message from Moorestown Spine Sports &amp; Wellness, asking me to click a link to go read it. Not a text that says <i>"This is Moorestown Spine Sports &amp; Wellness — yes, we do PRP, here's what's involved."</i> A prompt to go somewhere else and log in.</p>
+
+<p>That's two extra steps and roughly fifteen hours between a motivated cash-pay inquiry and a human being. <b>Inside business hours your team picks these up and it works — that part is genuinely good.</b> Outside them, the acknowledgement <em>is</em> the interaction, and the follow-up is a link rather than a reply.</p>
+
+<p>You're doing the heroic version of covering this — arriving an hour before patients to run benefits and call people back. That works Tuesday to Friday, it does not scale, and it does nothing at all between Friday evening and Monday morning.</p>
+
+<table>
+<tr><th style="width:31%">When</th><th style="width:23%">Who answers</th><th>What actually happens</th></tr>
+<tr><td>Monday, 8:30–4:30</td><td><b>In-house team</b></td><td>Covered — but Sheena is off Mondays, so it lands on the person already holding four job titles.</td></tr>
+<tr><td>Tue–Fri, 9:00–5:00</td><td><b>Sheena</b></td><td>Covered, no phone tree, callbacks on misses. Working well.</td></tr>
+<tr><td>Weeknights after 5:00</td><td><b>Nobody</b></td><td>Klara acknowledges. You catch it when you come in early the next morning.</td></tr>
+<tr><td><b>Fri 5:00 PM → Mon 8:30 AM</b></td><td><b>Nobody</b></td><td><b>63½ continuous hours.</b> Voicemail. Anything that arrives waits until Monday.</td></tr>
+</table>
+
+<p>That is roughly <b>40 hours a week of live-answer coverage</b> — about 40 of the ~105 waking hours in a week.</p>
+
+<div class="flag"><b>The thing I'd most want you to sit with.</b> You want weekend warriors. Tennis players, golfers, the 25-year-old who lifted too much at the gym. <b>Weekend warriors get hurt on weekends</b> — and your line runs dark for 63½ straight hours, every week, across exactly that window.<br><br>
+<b>To be precise about what is and isn't broken:</b> your Klara booking works, and you told me a decent handful of patients use it. The calendar is not the problem. <b>The problem is that the question which gates the booking never gets answered.</b> At 6:10 PM someone with Blue Cross asks whether you take their insurance, and in your own word, <i>"no one"</i> does.</div>
+
+<h4>What gets built</h4>
+<ul>
+<li><b>An after-hours intake agent</b> on Klara, the website, and a published text line, operating under a signed business associate agreement. <b>It replaces the "someone will be in touch" acknowledgement with an actual answer.</b> The insurance question — the one that comes up on nearly every inquiry — handled in your words. PRP and SoftWave questions answered. Front and back of the card captured. Then the patient is walked into your existing Klara booking. Jen walks in the next morning to a pre-qualified patient with the card already on file instead of a message to return.</li>
+<li><b>Weekend and evening coverage</b>, so the Saturday tennis injury doesn't go to voicemail — and so Monday's backlog doesn't all land on Jen at 8:30. It never pretends to be clinical. It answers access questions and books; anything clinical or billing-related routes to you, Jen, or Corey the next business morning, exactly as it does today. <b>Nobody works an hour they don't work today</b> — you said it yourself, <i>"we don't need it, we're trying to live."</i> I agree. That is the point of building this rather than staffing it.</li>
+<li><b>Missed-call text-back</b> on the main line. If a call goes unanswered, a text goes out within seconds offering to book or answer a question.</li>
+<li><b>Sixty-second speed-to-lead.</b> Every ad lead, form fill, and website inquiry gets a real response inside a minute, at any hour.</li>
+<li><b>Your booking stays exactly where it is.</b> Klara's scheduling works and your patients use it — that is not something I'm selling you a replacement for. What gets built is the <em>answer</em> layer in front of it, so the person who would have booked actually gets far enough to.</li>
+</ul>
+
+<p><small><b>Why this is pillar one.</b> A peer-reviewed 2024–25 mystery-caller study placed 1,046 calls to 523 orthopaedic sports medicine clinics across 48 states during <em>business hours</em>. 15.1% never reached a live person (<i>Orthopaedic Journal of Sports Medicine</i>, 2025). That's the benchmark for practices with the phones staffed. Nobody has published an after-hours figure, so I'm not going to invent one — but you already know your after-hours number, because you told me it's zero.</small></p>
+</div>
+
+<div class="pillar">
+<span class="pnum">PILLAR 2</span>
+<h3>Convert — make out-of-network the reason they choose you</h3>
+
+<p>This is the pillar I'd fight hardest for, because it attacks the objection you named twice.</p>
+
+<blockquote>"They hear that we collect up front, or they hear we're out of network and get scared off. So a lot of it is education — we have to educate them on why it's better to come here."<cite>Dr. Khanna</cite></blockquote>
+
+<p>You already have the winning argument. A patient with a high deductible who goes to a large in-network group pays that deductible down at contracted rates that are <em>higher</em> than your cash prices, waits six weeks, and may see a PA. At your practice they pay a published price, are seen within the week, and see a physician. You said it plainly: <i>"you can go to Rothman and get a bill, but your bill will be higher."</i></p>
+
+<p>That argument currently reaches people only if Jen says it out loud. It should be doing that work at 9 PM on a Sunday.</p>
+
+<h4>What gets built</h4>
+<ul>
+<li><b>A "what will this actually cost me?" estimator</b> on your site. The patient enters their deductible status and out-of-network benefit; it shows estimated out-of-pocket here versus estimated out-of-pocket at an in-network group under an unmet deductible, plus the time difference — this week versus six weeks. Clearly labeled an estimate, not a quote. This turns your biggest objection into your closing argument, and it works while you're asleep.</li>
+<li><b>Condition landing pages</b> for the things you actually treat and want more of: herniated disc, chronic low back pain, tennis and golfer's elbow, rotator cuff, knee, hip. Each one written to be the best page in South Jersey on that topic, with real specifics — not a brochure.</li>
+<li><b>A lead magnet that earns the click:</b> <i>The Out-of-Network Patient's Guide to Spine &amp; Sports Care in South Jersey.</i> How deductibles actually work, what a superbill is, what to ask your plan, what questions to ask any practice before you book. It is genuinely useful, it positions you as the honest broker, and it self-selects for exactly the person with good out-of-network benefits.</li>
+<li><b>The qualification step your Meta test was missing.</b> Ad → guide → three short questions (how long, what area of the body, what kind of coverage) → routed to the right next offer. Someone with strong out-of-network benefits and a six-month shoulder problem gets a different path than someone browsing. By the time they reach a booking screen they are motivated <em>and</em> qualified — which is the whole reason a funnel exists.</li>
+<li><b>Headline you already own.</b> "Your pain doesn't wait. Why should you?" is on your homepage right now and it is better than anything an agency will write for you. It becomes the spine of the campaign.</li>
+</ul>
+</div>
+
+<div class="pillar">
+<span class="pnum">PILLAR 3</span>
+<h3>Attract — get in front of 25–55 with good benefits</h3>
+
+<p>Four channels, in order of how defensible each one is.</p>
+
+<h4>a. Meta — target the sport, not the injury</h4>
+<p>Your instinct to target firefighters, teachers, and police was smart: state health benefits, good coverage. We keep that and add the athletic layer — tennis, golf, pickleball, running, CrossFit, gym and fitness interests, ages 25–55, tight radius around Moorestown.</p>
+<p>Eight to ten creatives tested in three-day cycles, killing losers and scaling winners. Content and voice come from you — I said this on the call and I meant it. The ads that work will sound like you, not like an agency.</p>
+<div class="note"><b>Saying exactly what you want to say — inside Meta's rules.</b> Health is the most heavily policed category on the platform, and this is where most agencies quietly burn your budget. Meta's advertising standards prohibit ads that "assert or imply personal attributes," expressly including "physical or mental health," and they specifically name second-person <b>"you/your"</b> phrasing as the trigger. Meta's own example of a non-compliant ad is <i>"Do you have diabetes?"</i><br><br>
+<b>The good news: the restriction is on grammar, not on message.</b> The same pain-point punch lands cleanly in the third person — <b>"Back pain doesn't have to mean surgery."</b> · <b>"Chronic shoulder pain keeps a lot of people up at night. There are non-surgical options."</b> · <b>"PRP for tennis elbow — a non-surgical option, in Moorestown, this week."</b> And the policy governs the ad creative only. Once they click, your landing page can speak as directly as you like, which is exactly where we'll put the harder-hitting language.<br>
+<small style="display:block;margin-top:8px">Source: <a href="https://transparency.meta.com/policies/ad-standards/objectionable-content/personal-attributes/">Meta Advertising Standards — Personal Attributes</a>. This is why creative for a medical practice is written differently from creative for anyone else — and why second-person health copy racks up rejections and account strikes.</small></div>
+
+<h4>b. Google Search — intent and geography</h4>
+<p>Someone typing "epidural steroid injection near me" or "sports medicine doctor Moorestown" at 11 PM has already decided. That's the cheapest, warmest traffic available to you. Starting at $50–75/day with a hard cap, not $500.</p>
+<p><small><b>Worth knowing up front:</b> Google's healthcare policy prohibits promoting "speculative and/or experimental medical treatments" — the rule it has applied to PRP and regenerative medicine advertisers since 2019. PRP ads have to be descriptive and educational rather than efficacy-claiming, and we should expect to appeal at least one disapproval. That's a normal cost of doing business in this category; it is not a reason to skip the channel. <a href="https://support.google.com/adspolicy/answer/176031">Google healthcare and medicines policy</a></small></p>
+
+<h4>c. AI answer visibility — the channel you're already winning by accident</h4>
+<p>You mentioned, almost as a throwaway, that three patients have found you through ChatGPT. I want to be direct: that is the most interesting thing you told me all call.</p>
+<p>Three unattributed, unpaid, unoptimized patients from a channel you've done nothing for. And you have, sitting on your website already, the single asset that makes a practice quotable to an AI assistant — <b>a complete published cash price list.</b> Almost no competitor will ever publish one.</p>
+<ul>
+<li><b>Crawler access audit.</b> Confirm your robots.txt permits OpenAI's OAI-SearchBot and the other assistant crawlers. Five-minute check, binary answer, and a site that blocks them cannot appear at all.</li>
+<li><b>Deep, factually specific service and condition pages</b> with cited sources, real figures, and quoted clinical guidance. The one peer-reviewed study on this (Aggarwal et al., KDD 2024) found that adding cited sources, quotations, and statistics raised a page's visibility in AI-generated answers by up to 40% — while keyword stuffing <em>reduced</em> it by 8%.</li>
+<li><b>Consolidate your identity.</b> You currently have two live websites — msswnj.com and conciergespineandsports.com — plus three different social handles and the old name still in your NPI record. That splits the signal exactly where search engines and AI assistants need it consolidated. This is a cleanup job with outsized return.</li>
+<li><b>Google Business Profile.</b> Primary category is the single highest-impact local ranking factor there is, and the services list was newly elevated into the top 25 in the 2026 Whitespark study. Both are free and both are probably wrong right now.</li>
+<li><b>Earned mentions</b> in local "best of South Jersey" roundups and curated directories. When BrightLocal ran 800 local searches through ChatGPT, the curated directories Three Best Rated and Expertise were the top two cited — well ahead of Yelp and Facebook, which didn't appear at all.</li>
+<li><b>Measure it.</b> Add "ChatGPT or another AI assistant" to your intake's "how did you hear about us." Right now three patients is an anecdote. With one checkbox it becomes a channel.</li>
+</ul>
+<div class="note"><b>And one thing I will not sell you.</b> Vendors are actively pitching practices something called an "llms.txt file" as the key to AI visibility. Google has stated on the record that it does not support llms.txt and has no plans to, and its own documentation says no AI-specific files or markup are needed. It's not in this plan. I'd rather tell you what doesn't work than sell it to you.</div>
+
+<h4>d. The referral partner engine — fixing your best channel</h4>
+<p>Physician referrals are your #1 source. They also decay, and you described the decay precisely: <i>"it goes well for a while and it just kind of drops off."</i> Facebook physician groups worked and then <i>"dried out."</i> You went to the Moorestown MDVIP office in person and got a cold shoulder; the Philadelphia one sends patients.</p>
+<p>There is a reason referrals decay, and it isn't that you're forgettable. <b>Nobody ever tells the referring doctor what happened to their patient.</b> They send someone into a void, get no signal back, and drift to whoever is in front of them next.</p>
+<ul>
+<li><b>A mapped target list</b> for Burlington and Camden counties: direct primary care and concierge physicians like Dr. Dan, cash-pay physical therapists, chiropractors, personal trainers, Pilates and CrossFit owners, tennis and golf pros, running stores. Segmented by whether they're insurance-based — because you told me you lose referrers when they discover you're out of network, so we stop spending your time on the ones structurally unable to send you the patients you want.</li>
+<li><b>A tracked fast-track link per partner</b>, so you finally know who sends what.</li>
+<li><b>An automated monthly loop-closure report</b> to each partner — aggregate counts only, no patient information, nothing that requires an authorization. "You sent us four patients in July; all four were seen within six days." Almost nobody does this, and it is the single most effective referral-retention mechanism I know of.</li>
+<li><b>A decay alert</b> when a partner who used to send patients goes quiet for 60 days — so the "hey, don't forget about us" call happens on a trigger instead of when it occurs to you.</li>
+<li><b>Turn your talks into a tracked channel.</b> You give roughly one a month and told me <i>"I don't feel like it's converting"</i> and that you track it <i>"mentally."</i> QR sign-in, a follow-up sequence, and attribution. You're already doing the hard part — standing in a room being persuasive — and capturing none of it. Your brochures are at the tennis club; you haven't spoken there yet.</li>
+</ul>
+</div>
+
+<div class="pillar">
+<span class="pnum">PILLAR 4</span>
+<h3>Retain and reactivate — the patients you already have</h3>
+
+<p>This is the cheapest revenue in the plan and it's sitting untouched.</p>
+
+<h4>The newsletter: 2,500 people, 25.4% open, 0% click</h4>
+<p>A 25% open rate is not a bad number. Those people like you. The 0% click rate tells you something very specific and very fixable: <b>the call to action is "make an appointment," which is a task, not a reason.</b> Nobody clicks a chore.</p>
+<p>We segment the list, rewrite the offer, and give people an actual reason — see the compliance section for what a legal reason looks like, because that's the part everyone gets wrong.</p>
+
+<h4>Reactivation</h4>
+<p>You described a cohort that comes for six months to a year, gets better, and disappears — then occasionally resurfaces two years later. You ran one campaign and <i>"got none of them to come back."</i> Same diagnosis as the newsletter: the message was "come back," with no reason attached and no segmentation. Rebuilt as a sequenced, seasonal, condition-relevant campaign across email and text, with an offer that's actually permissible.</p>
+
+<h4>Reviews — and Dr. Chekemian specifically</h4>
+<p>You already send review links and it shows — you told me you're at 5 stars on Google and that you keep up with them personally. Here is the gap. <b>Dr. Chekemian currently shows 3.7 out of 5 from six reviews on Healthgrades</b> — and she is the physician with the empty schedule. A patient referred to her who searches her name finds the 3.7, not your 5 stars.</p>
+<p>Post-visit review requests get automated, weighted toward her, and built HIPAA-safely — details in section 7. Worth knowing: BrightLocal's 2026 consumer survey found 74% of people look for reviews written in the last three months, so this is an ongoing operational habit, not a one-time push.</p>
+
+<h4>The referral ask</h4>
+<p>You're already sending a review link at the right moment. We bolt a referral ask onto the same message, with something shareable. You noted patients take cards and hand them out unprompted — <i>"I've never felt this great."</i> That's a channel running on goodwill alone. Give it a rail.</p>
+</div>
+
+<div class="pillar">
+<span class="pnum">PILLAR 5</span>
+<h3>Measure — so you never have to take anyone's word again</h3>
+
+<p>You opened our call by telling me about being put on Google Ads <i>"without any metrics."</i> That's the through-line of everything that's gone wrong for you. So this pillar isn't a bonus, it's the foundation.</p>
+<ul>
+<li><b>A CRM that sits alongside ModMed and Klara, not on top of them.</b> Nobody is ripping out your EMR. It captures the lead layer that currently doesn't exist anywhere — the people who are interested but not yet patients.</li>
+<li><b>Every source tagged:</b> referring physician by name, talk or event, ad set, AI assistant, Google, patient word-of-mouth.</li>
+<li><b>The full path visible:</b> lead → inquiry → consult booked → showed → procedure → revenue, by source.</li>
+<li><b>The referral report you said you weren't sure you could run</b> — who sends you patients, how many, trending up or down. That's what makes the thank-you gift card land on the right desk.</li>
+<li><b>One page, every Monday.</b> Spend, leads, booked, cost per booked patient, by channel. Good news or bad.</li>
+</ul>
+</div>
+
+<h2 id="s5">5. What this looks like on a calendar</h2>
+
+<p>Built backwards from the September upswing you described.</p>
+
+<table>
+<tr><th style="width:20%">When</th><th>What happens</th></tr>
+<tr><td><b>Aug 20</b></td><td>We talk through this. You tell me what's wrong with it.</td></tr>
+<tr><td><b>By Aug 27</b></td><td>Scope agreed and signed. Business associate agreement executed <em>before</em> anything touches patient information.<span class="done">Done when: BAA signed by both parties and the scope is on paper with a number on it.</span></td></tr>
+<tr><td><b>Days 1–14</b><br><small>Sept 1–14</small></td><td><b>Foundation.</b> CRM built and connected. Tracking and attribution live. Accounts audited and put in your name. Google Business Profile fixed. Crawler access audit. Content session with you — 90 minutes, your voice, the raw material for everything. Baseline numbers captured so we can prove what changed.<span class="done">Done when: you can open one page and see a test inquiry travel from click to Jen's screen, and the trailing-12-month baselines are written down and agreed.</span></td></tr>
+<tr><td><b>Days 15–30</b><br><small>Sept 15–30</small></td><td><b>Capture and convert.</b> After-hours intake agent live on Klara, the site and a text line, with weekend coverage. Cost estimator built. Condition landing pages and the out-of-network guide written. Funnels wired end to end. Review and referral automation switched on.<span class="done">Done when: you text your own line at 9 PM on a Saturday asking whether you take Blue Cross, get a real answer, and end up on a booking screen.</span></td></tr>
+<tr><td><b>Days 31–60</b><br><small>Oct</small></td><td><b>Attract.</b> Meta and Google campaigns live at a controlled daily cap, 8–10 creatives in A/B cycles. Referral partner engine launched with loop-closure reporting. Newsletter rebuilt and re-segmented. Reactivation campaign one goes out. AI-visibility content published.<span class="done">Done when: the first patient sourced from an ad — not a referral, not word of mouth — is on Dr. Chekemian's schedule, and you can see which ad did it.</span></td></tr>
+<tr><td><b>Days 61–90</b><br><small>Nov</small></td><td><b>Optimize.</b> Kill what's not working, scale what is. Cost per booked patient established per channel. First full quarterly review with real numbers — not impressions.<span class="done">Done when: you can name your cost per booked new patient for every channel — and decide, with data, whether month four happens.</span></td></tr>
+<tr><td><b>Q1 2027</b></td><td><b>The other side of the hallway</b> (see below).</td></tr>
+</table>
+
+<h3>How we'll both know it worked</h3>
+
+<p>The single most important thing I can give you is a definition of success you can hold me to. Here it is. <b>The baselines get captured in week one, before we change anything</b> — so we're measuring against what's actually true, not what either of us guessed on a call.</p>
+
+<table>
+<tr><th style="width:34%">What we measure</th><th style="width:22%">Where it is today</th><th>Where it needs to go</th></tr>
+
+<tr><td><b>Dr. Chekemian — visits per week</b><br><small>The headline number. Everything else is upstream of it.</small></td>
+<td>~24–30<br><small>8–10/day × 3 days, your figures</small></td>
+<td><b>45</b> — filling the three days she already works, which is your own stated capacity. Then, and only then, a fourth day.</td></tr>
+
+<tr><td><b>Cash + strong out-of-network share of new patients</b></td>
+<td>~20%<br><small>your 80/20 figure</small></td>
+<td>Your stated goal is to flip it to 80%. That's a 12–24 month arc, not a 90-day one. The 90-day question is simply: <b>is the line moving, and how fast?</b></td></tr>
+
+<tr><td><b>New patients per week, per physician</b></td>
+<td>3–5<br><small>summer; higher Mar–May</small></td>
+<td>Target set in week one against your real trailing-12-month numbers, not against a summer trough.</td></tr>
+
+<tr><td><b>Inquiries answered Fri 5 PM – Mon 8:30 AM</b></td>
+<td><b>Zero.</b> 63½ hours a week with no live response.</td>
+<td>Every one of them, answered and booked within 60 seconds. The cleanest before-and-after in the plan — and measured from week one, so you'll see exactly how much was evaporating.</td></tr>
+
+<tr><td><b>Inquiry → booked appointment</b></td>
+<td>Roughly 90%, minus the ~10% scared off by out-of-network<br><small>your estimate</small></td>
+<td>Recover a meaningful share of that 10%. Today about 1 in 5 come back on their own; the cost estimator exists to raise that.</td></tr>
+
+<tr><td><b>Cost per booked new patient, by channel</b></td>
+<td>Unknown — nothing is tracked</td>
+<td><b>Known.</b> This is the number that ends the "what am I paying for?" question permanently, and it's the one I'd most want you judging me on by day 90.</td></tr>
+
+<tr><td><b>Referral partners active, and loop closed</b></td>
+<td>Untracked. Decays and gets rebuilt by memory.</td>
+<td>Every partner tracked, every partner sent a monthly report, and an alert when one goes quiet for 60 days.</td></tr>
+</table>
+
+<div class="win"><b>Why I'm not putting a guaranteed lead number in this document.</b> I could. It would make this an easier thing to sign. But I'd be picking that number before knowing your call volume or Dr. Chekemian's real fill rate — and a number I invented to win a meeting is exactly the kind of promise that's been made to you twice already.<br><br>
+What I'll commit to instead is everything you can actually verify on day one rather than take on faith: <b>your ad accounts stay in your name and on your card, you set the caps, nothing launches without your approval, you get a report every Monday whether the news is good or bad, and after the first 90 days you decide month by month.</b> Once week one gives us real baselines, I'm glad to put targets in writing against them — and at that point they'll mean something.</div>
+
+
+<div class="win"><b>The other side of the hallway — the answer to a problem you haven't asked me to solve yet.</b><br>
+I joked on the call that you're in the business of putting yourself out of business: you fix people, and fixed people stop coming. That's a genuine structural problem for a sports-medicine practice, and your instinct about the maintenance, recovery, meditation, and personal training space is the right answer to it. A cash-pay episodic patient who resolves in six months becomes a recurring member instead. It also solves the ethical version of the problem — you're not looking for reasons to keep seeing people, you're offering something they actually want.<br><br>
+You told me you're not ready and that it's overwhelming to do all of it at once. I agree, and I'm not going to sell it to you today. But it is the natural Phase 2, it's scoped into the top tier, and <b>the whole point of pillars 1 through 5 is to buy you back the time to build it.</b> That's your stated goal — "moving more towards the business of medicine" — and it's the actual finish line here.</div>
+
+<h2 id="s6">6. What I need from you</h2>
+
+<p>You said it twice: you don't have time. Understood, and this is the honest answer rather than the comfortable one.</p>
+
+<p><b>Setup requires real time from you. Running it requires almost none.</b> I said on the call that the content and the voice have to come from you, because ads written in an agency's voice don't work. That's still true. Here is the entire ask:</p>
+
+<table class="kv">
+<tr><td><b>90 minutes, once</b></td><td>A recorded content session with you. How you explain out-of-network to a skeptical patient, why PRP, why non-surgical, what you wish people knew. Everything gets written from this. This is the single highest-leverage 90 minutes in the plan.</td></tr>
+<tr><td><b>30 minutes with Jen</b></td><td>Walk me through what actually happens from ring to booked, so what we build fits how the office really runs rather than how a flowchart says it should.</td></tr>
+<tr><td><b>Access, not work</b></td><td>Read access to Klara, ModMed reporting, Google Business Profile, Meta Business, and the GoDaddy site. Jen already runs most of this.</td></tr>
+<tr><td><b>One decision</b></td><td>Your ad budget and your daily cap. You set both. I'll recommend and you decide.</td></tr>
+<tr><td><b>15 minutes a week</b></td><td>Ongoing. A Monday report and a short check-in. You can hand this to Jen entirely if you'd rather — you said we can work through her and that's fine.</td></tr>
+<tr><td><b>Optional</b></td><td>Section 7 is written so your health care attorney can review it if you'd like a second set of eyes. Entirely your call &mdash; every claim in it is cited and linked so it's easy to check either way.</td></tr>
+</table>
+
+<h2 id="s7">7. Compliance — the part that answers your discount question</h2>
+
+<p>You raised something on the call that most agencies would have talked past:</p>
+
+<blockquote>"It's hard to offer percent off when you're dealing with insurance. You can't be like, oh, your copay is $20, we're gonna offer 10% off. That's illegal. We can't do that… if you do any of that stuff, the government comes after you."<cite>Dr. Khanna</cite></blockquote>
+
+<p>You are right, and you're right for the right reason. I promised to come back with something compliant with both sides. Here it is.</p>
+
+<h3>Where the line actually is</h3>
+
+<p>The rule you're describing is the beneficiary-inducement civil monetary penalty at <b>42 U.S.C. §1320a-7a(a)(5)</b>. Its reach is narrower than most practices assume, and the limit is written into the statute itself. It prohibits offering remuneration likely to influence a beneficiary to obtain <b>"any item or service for which payment may be made, in whole or in part, under [Medicare], or a State health care program."</b></p>
+
+<p><b>Payability is the hinge.</b> A promotional price or complimentary candidacy consultation for a service no federal program pays for is outside that provision. Which means the instinct you had on the call was exactly correct:</p>
+
+<blockquote>"It definitely can be like free consult for PRP, because that's not covered by insurance."<cite>Dr. Khanna — this is the right answer</cite></blockquote>
+
+<p>So the entire promotional layer of this plan is <b>ring-fenced to non-covered cash services</b> — PRP, SoftWave, iovera, and the future wellness and maintenance programs. Never to an office visit, never to an injection, never to anything a plan might pay for.</p>
+
+<div class="flag"><b>Three caveats I'd be doing you a disservice to leave out.</b>
+<ul style="margin-bottom:0">
+<li><b>Where the offer leads matters more than what's being discounted.</b> If a free PRP consult predictably pulls the patient into covered services at your practice — an E/M visit, imaging, an injection — the analysis is live again. The offer has to be structured so the free thing is genuinely the cash service, not a door into a covered encounter.</li>
+<li><b>"Medicare never covers PRP" isn't strictly accurate.</b> NCD 270.3 covers autologous PRP for chronic non-healing diabetic wounds; the non-wound orthopedic indications are addressed as non-covered in MAC local coverage determinations. The correct framing is indication-specific, not blanket — and you know your LCDs better than I do.</li>
+<li><b>If a gift is ever involved</b>, OIG's current nominal-value threshold is <b>$15 per item and $75 aggregate per patient per year</b>, never cash or cash equivalents. That was raised from $10/$50 — anything citing the old numbers is stale. <a href="https://oig.hhs.gov/documents/special-advisory-bulletins/887/OIG-Policy-Statement-Gifts-of-Nominal-Value.pdf">OIG Policy Statement, Dec 2016</a></li>
+</ul></div>
+
+<h3>Something that works in your favor, which you may not know</h3>
+
+<div class="win"><b>You almost certainly do not need patient authorizations to email your own list about your own services.</b> HIPAA's definition of "marketing" at 45 CFR §164.501 <em>excludes</em> communications describing "a health-related product or service… that is provided by, or included in a plan of benefits of, the covered entity making the communication." The exclusion is lost only if a third party — a device or biologic manufacturer, say — pays you directly or indirectly to send it.<br><br>
+In plain terms: <b>your 2,500-person newsletter promoting your own PRP and SoftWave services is not "marketing" under HIPAA and needs no authorization.</b> The real constraints on that campaign are the TCPA, CAN-SPAM, and the beneficiary-inducement rule above — all of which are manageable. This unblocks the single cheapest revenue channel you have.<br>
+<small style="display:block;margin-top:8px"><a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/marketing/index.html">HHS OCR — marketing guidance</a> · <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.501">45 CFR §164.501</a></small></div>
+
+<h3>The rules everything else gets built inside</h3>
+<p>Seven rules shape what we can and cannot build. Open any one you want the detail on &mdash; every claim is cited.</p>
+<details><summary>Business associate agreement <span style="color:var(--muted);font-weight:400">&middot; 45 CFR §160.103</span></summary><p>Any vendor that receives, transcribes, or stores patient information for you is a business associate and must sign a BAA. The "conduit exception" is narrow — OCR has been explicit that it covers <em>transmission only</em>, and that persistent storage removes a vendor from it, <em>even if the vendor can't read the data</em>. Anything that keeps a call recording, transcript, or chat log is storing. <b>OSG signs a BAA before touching anything, and I'd ask what Sheena's arrangement looks like too</b> — most virtual receptionist setups don't have one, and that's worth knowing regardless of whether you work with me.</p></details>
+<details><summary>Responding to reviews <span style="color:var(--muted);font-weight:400">&middot; The way practices actually get fined</span></summary><p>Merely confirming that someone is a patient is a disclosure of protected health information. OCR fined <b>Manasa Health Center — a New Jersey practice — $30,000</b> for information disclosed in responses to negative Google reviews (June 2023), and <b>Elite Dental Associates $10,000</b> for a Yelp response containing a patient's last name, treatment plan, insurance and cost information (2019). <b>No automated review responses. Ever.</b> You or Jen respond, from a template that never confirms or denies that the reviewer is a patient. This is a live enforcement theme, not two old cases.</p></details>
+<details><summary>Testimonials <span style="color:var(--muted);font-weight:400">&middot; 45 CFR §164.508</span></summary><p>You have testimonials on the site now, and one for PRP you mentioned recently adding. Publishing one identifies the person as a patient, which requires written authorization. OCR settled with <b>Cadia Healthcare for $182,000 in September 2025</b> over website "success stories" — its Director stated plainly that a valid written authorization is necessary before posting an individual's information in a testimonial. You may well have these on file; if not, we build the capture into the workflow. Ask, not accusation.</p></details>
+<details><summary>Review gating <span style="color:var(--muted);font-weight:400">&middot; FTC 16 CFR Part 465</span></summary><p>Let me be precise rather than dramatic, because most vendors overstate this. The FTC's rule (effective Oct 21, 2024, penalties to <b>$53,088 per violation</b>) does <em>not</em> contain a specific prohibition on asking only satisfied patients for public reviews — the FTC says so in its own guidance. What §465.7 does reach is suppressing reviews through threats, and misrepresenting that reviews shown on your own site are all or most of what you received. That said, the FTC also says gating "could violate the FTC Act," and it breaches Google's and Yelp's terms of service. <b>So we don't gate.</b> Every patient gets the same ask. Your 5 stars say you don't need to.</p></details>
+<details><summary>Texting patients <span style="color:var(--muted);font-weight:400">&middot; TCPA / FCC</span></summary><p>Health care messages from a covered provider are exempt from the prior express <em>written</em> consent requirement — but not from consent altogether, and a promotional text about an elective cash service is a harder case than an appointment reminder. Since April 2025, patients may revoke consent in any reasonable wording — stop, quit, end, cancel, unsubscribe — and revocation must be honored <b>within 10 business days</b>, with the burden of proof on the sender. Most homegrown setups fail the free-text detection requirement. This gets built correctly from day one. <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200">47 CFR §64.1200</a></p></details>
+<details><summary>Tracking pixels <span style="color:var(--muted);font-weight:400">&middot; The one nobody tells you about</span></summary><p>A federal court vacated the most aggressive part of HHS's 2022 online-tracking guidance in June 2024 (<i>AHA v. Becerra</i>), and HHS dropped its appeal that August — so the theory that an IP address plus a visit to a condition page is automatically protected information is gone. <b>What stands:</b> tracking behind a patient login is still a disclosure, and tracking that captures appointment-request or intake form data still is too. The FTC's actions against GoodRx ($1.5M) and BetterHelp ($7.8M) show that sending identifiable health data to Meta or Google is enforceable regardless. Practically: analytics on general marketing pages, neutral thank-you URLs with no condition in the path, no form fields or procedure names in event parameters, no tags behind the portal. And note — <b>Meta does not sign BAAs</b>, which is precisely why the configuration has to be right.</p></details>
+<details><summary>Ad platform health rules <span style="color:var(--muted);font-weight:400">&middot; Planning constraint, not legal risk</span></summary><p>Two things that change the shape of the campaign and that I'd rather tell you now than discover in month two. Google classifies health as a sensitive category, which <b>blocks Customer Match, remarketing lists, and lookalike audiences</b>. And since January 2025 Meta has restricted health and wellness advertisers' use of pixel event data for lower-funnel optimization. <b>This is a correction to what I described on our call</b> — the aggressive retargeting I mentioned is constrained for practices like yours. The plan is built on search intent, geography, lead forms, and your own email and SMS follow-up instead. Those we fully control, and honestly they convert better anyway.</p></details>
+
+<div class="note"><b>Why I'm putting this in a sales document.</b> Because two firms have already sold you things without mentioning any of it — one of them a per-patient arrangement with real regulatory exposure. If I get this wrong, it costs you far more than anything you would ever invest with us. I'd rather show you the constraints up front and let you check every one of them than have you discover them later. Every citation above is linked, so it's straightforward to verify &mdash; on your own, or with counsel if you'd prefer.</div>
+
+<h2 id="s8">8. What the opportunity is actually worth</h2>
+
+<p>Before we talk about anything else, this is the size of the prize — built entirely from figures you gave me and prices you already publish.</p>
+
+<h3>The capacity you are already paying for</h3>
+
+<table>
+<tr><th>Your figures</th><th></th></tr>
+<tr><td>Dr. Chekemian today</td><td>8&ndash;10 patients/day &times; 3 days = <b>24&ndash;30 visits/week</b></td></tr>
+<tr><td>Her capacity on those same 3 days</td><td>15/day &times; 3 = <b>45 visits/week</b></td></tr>
+<tr><td><b>Unused capacity she is already staffed for</b></td><td><b>15&ndash;21 visits/week</b> &middot; roughly <b>860 visits a year</b></td></tr>
+<tr><td>Where you eventually want her</td><td>15/day &times; 5 days = <b>75 visits/week</b></td></tr>
+</table>
+
+<p><b>No new days. No new hires. No new room.</b> That capacity exists, it is staffed, and it is going unsold every single week.</p>
+
+<h3>What one new patient is worth &mdash; and why I am using $1,500</h3>
+
+<p>This is the number everything rests on, so here are two independent ways of getting to it rather than one.</p>
+
+<table>
+<tr><th style="width:32%">Road one &mdash; what you told me</th><th>Road two &mdash; your own published prices</th></tr>
+<tr>
+<td>Medicare pays about <b>$100</b> for work a good out-of-network commercial plan pays about <b>$1,500</b> for. Ten to fifteen times.</td>
+<td>A $300 new-patient consult plus one procedure: PRP $850 &rarr; <b>$1,150</b>. iovera $1,200 &rarr; <b>$1,500</b>. Single-side RFA $1,200 &rarr; <b>$1,500</b>. Bilateral RFA $1,600 &rarr; <b>$1,900</b>.</td>
+</tr>
+</table>
+
+<p>Two completely different roads, landing in the same neighborhood. <b>That is why I am comfortable building on $1,500</b> &mdash; not because you said a number on a call, but because your published prices independently say the same thing.</p>
+
+<div class="note"><b>One word, defined, because everything downstream depends on it.</b> When I say <b>episode</b> I mean <b>one problem, from first contact to resolution</b> &mdash; the consult, the procedure, and the follow-up visits until they're better. Not a single visit, and not their lifetime with you. If they come back in two years with a shoulder, that's a new episode and it is not in this math.</div>
+
+<div class="win"><b>And $1,500 is a floor, not an average.</b> It is a <em>first</em> episode: a consult plus one procedure and its follow-ups. It does not include the fact that you told me a patient in the 40-to-60 range comes back <i>"once a month, easily"</i> for six months to a year. It does not include follow-up injections, the second body part they mention in month four, or anything on the maintenance and recovery side. <b>Every one of those makes the real number bigger. None of them are in this math.</b></div>
+
+<h3>Why I am not going to put one big number on this page</h3>
+
+<div class="flag"><b>Here is where most proposals would show you $260,000.</b> Multiply 860 unused visits by your $300 consult and that is what you get. It would look impressive and it would not be true &mdash; <b>$300 is what you charge for a new-patient consultation, not what an average visit is worth.</b> Some of those 860 are $100 Medicare follow-ups. Some are $1,600 bilateral RFAs. A single number pretending to cover both is precisely the arithmetic that has been put in front of you twice already.<br><br>
+<b>So instead of guessing at your mix, I built you the calculator and left the inputs blank for you.</b></div>
+
+<h3>Run your own numbers</h3>
+
+<p>Change anything below and every figure updates instantly. The defaults are the figures you gave me on August 13 &mdash; correct any one of them and we will look at the real answer together, live, on this call.</p>
+
+<div class="calc">
+
+<h4>Where you are today</h4>
+<div class="row">
+  <div class="fld"><label>New patient appointments per month</label><input type="number" id="i_new" value="32" min="0"></div>
+  <div class="fld"><label>Returning patient appointments per month</label><input type="number" id="i_ret" value="180" min="0"></div>
+</div>
+
+<h4>Your payer mix today &mdash; should total 100%</h4>
+<div class="row">
+  <div class="fld"><label>% Medicare</label><input type="number" id="i_pm" value="80" min="0" max="100"></div>
+  <div class="fld"><label>% Out-of-network commercial</label><input type="number" id="i_po" value="15" min="0" max="100"></div>
+  <div class="fld"><label>% Cash pay</label><input type="number" id="i_pc" value="5" min="0" max="100"></div>
+</div>
+<p class="warnrow" id="mixwarn" style="display:none"></p>
+
+<h4>What an average <i>visit</i> collects</h4>
+<p style="font-size:13px;color:var(--muted);margin:-2px 0 9px">Blended across consults, follow-ups and procedure visits &mdash; <b>not</b> the value of a whole episode. These are the numbers I most want you to correct.</p>
+<div class="row">
+  <div class="fld"><label>Medicare visit</label><input type="number" id="v_m" value="100" min="0"></div>
+  <div class="fld"><label>Out-of-network visit</label><input type="number" id="v_o" value="350" min="0"></div>
+  <div class="fld"><label>Cash-pay visit</label><input type="number" id="v_c" value="300" min="0"></div>
+</div>
+
+<div class="out">
+  <div class="ob"><span class="n" id="o_blend">&mdash;</span><span class="l">Blended collection per visit today</span></div>
+  <div class="ob"><span class="n" id="o_mo">&mdash;</span><span class="l">Revenue per month today</span></div>
+  <div class="ob"><span class="n" id="o_yr">&mdash;</span><span class="l">Revenue per year today</span></div>
+</div>
+
+<h4>Now add the patients this plan is built to bring you</h4>
+<p style="font-size:13px;color:var(--muted);margin:-2px 0 9px">Here we work in <b>episodes</b>, not visits &mdash; consult plus procedure plus follow-ups, the whole arc of one new patient. $1,500 is the figure justified two ways above, and it is a floor.</p>
+<div class="row">
+  <div class="fld"><label>Additional <b>new</b> patients per month</label><input type="number" id="g_new" value="10" min="0"></div>
+  <div class="fld"><label>Average value of one full episode</label><input type="number" id="g_val" value="1500" min="0"></div>
+  <div class="fld"><label>Visits each episode uses <small>(capacity check only)</small></label><input type="number" id="g_vis" value="6" min="1"></div>
+</div>
+
+<div class="out">
+  <div class="ob hi"><span class="n" id="o_addmo">&mdash;</span><span class="l">Additional revenue per month, at steady state</span></div>
+  <div class="ob hi"><span class="n" id="o_addyr">&mdash;</span><span class="l">Additional revenue per year</span></div>
+  <div class="ob"><span class="n" id="o_totyr">&mdash;</span><span class="l">Total annual revenue, today plus growth</span></div>
+</div>
+
+<p class="warnrow" id="capnote" style="color:var(--muted);font-weight:400;font-size:13.5px"></p>
+
+<p style="margin:14px 0 0;font-size:13px;color:var(--muted)">Nothing here is stored or sent anywhere &mdash; it runs entirely in this page. <a href="#" id="resetcalc">Reset to the figures from our call</a>.</p>
+</div>
+
+<script>
+(function(){
+  var ids=["i_new","i_ret","i_pm","i_po","i_pc","v_m","v_o","v_c","g_new","g_val","g_vis"];
+  var defaults={i_new:32,i_ret:180,i_pm:80,i_po:15,i_pc:5,v_m:100,v_o:350,v_c:300,g_new:10,g_val:1500,g_vis:6};
+  function g(id){var e=document.getElementById(id);var v=parseFloat(e.value);return isNaN(v)?0:v;}
+  function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+  function calc(){
+    var visits=g("i_new")+g("i_ret");
+    var pm=g("i_pm"), po=g("i_po"), pc=g("i_pc"), tot=pm+po+pc;
+    var w=document.getElementById("mixwarn");
+    if(Math.round(tot)!==100){w.style.display="block";w.textContent="Payer mix totals "+Math.round(tot)+"% \u2014 adjust so it adds to 100%.";}
+    else{w.style.display="none";}
+    var d = tot>0?tot:100;
+    var blend=(pm/d)*g("v_m")+(po/d)*g("v_o")+(pc/d)*g("v_c");
+    var perMonth=visits*blend;
+    document.getElementById("o_blend").textContent=money(blend);
+    document.getElementById("o_mo").textContent=money(perMonth);
+    document.getElementById("o_yr").textContent=money(perMonth*12);
+
+    var gn=g("g_new"), addMonth=gn*g("g_val");
+    document.getElementById("o_addmo").textContent=money(addMonth);
+    document.getElementById("o_addyr").textContent=money(addMonth*12);
+    document.getElementById("o_totyr").textContent=money((perMonth+addMonth)*12);
+
+    var perWeek=(gn*g("g_vis"))/4.33;
+    var cap=document.getElementById("capnote");
+    var txt="At steady state that is about "+perWeek.toFixed(0)+" additional visits a week. ";
+    if(perWeek<=21){txt+="Dr. Chekemian already has 15\u201321 unused slots a week on the three days she works \u2014 this fits inside capacity you are already paying for.";}
+    else{txt+="That is beyond the 15\u201321 slots currently sitting empty, so it would mean Dr. Chekemian adding a fourth day \u2014 which is the outcome you said you wanted.";}
+    cap.textContent=txt;
+  }
+  ids.forEach(function(id){var e=document.getElementById(id);e.addEventListener("input",calc);e.addEventListener("change",calc);});
+  document.getElementById("resetcalc").addEventListener("click",function(ev){
+    ev.preventDefault(); ids.forEach(function(id){document.getElementById(id).value=defaults[id];}); calc();
+  });
+  calc();
+})();
+</script>
+
+<div class="win"><b>The point of the calculator is not the output. It is that you can move every input.</b> Nothing in this plan asks you to accept a number I invented. Change the mix, change the visit values, change the episode length &mdash; the case either survives your own figures or it does not, and you will know which within about ninety seconds.</div>
+
+<h2 id="s9">9. Choosing where to start</h2>
+
+<p>You asked how this works. One-time setup investment, then a flat monthly investment. I do not do plug-and-play, so here are three genuine options rather than one number &mdash; and the ad spend is itemized separately so you can see exactly where every dollar goes.</p>
+
+<div class="glance">
+<div class="gl"><b>Everything below is the first 90 days</b><span>That is the only commitment. After it, month to month.</span></div>
+<div class="gl"><b>Ad spend is never marked up</b><span>Paid directly to Meta and Google, on your card, on your account.</span></div>
+<div class="gl"><b>Nothing launches without you</b><span>You approve every creative and every dollar before it goes live.</span></div>
+</div>
+
+<div class="price">
+  <div class="tier">
+    <p class="name">Tier 1 &mdash; Foundation</p>
+    <p class="amt">$1,850<small>/mo</small></p>
+    <p class="setup">+ $2,500 one-time setup</p>
+    <ul>
+      <li>Pillar 1 &mdash; after-hours and weekend intake, missed-call text-back, 60-second speed-to-lead</li>
+      <li>Pillar 5 &mdash; CRM, full source attribution, weekly reporting</li>
+      <li>Review and referral automation</li>
+      <li>Google Business Profile and crawler-access fixes</li>
+      <li>BAA and compliance framework</li>
+    </ul>
+    <table class="kv" style="font-size:13.5px;margin:12px 0 0">
+      <tr><td>Setup, once</td><td>$2,500</td></tr>
+      <tr><td>3 months at $1,850</td><td>$5,550</td></tr>
+      <tr><td>Recommended ad spend</td><td>$0 &mdash; none at this tier</td></tr>
+      <tr><td><b>First 90 days</b></td><td><b>$8,050</b></td></tr>
+      <tr><td><b>Break-even</b></td><td><b>~2 new out-of-network patients a month</b></td></tr>
+    </table>
+    <p style="margin-top:12px"><small><b>Choose this if</b> you want to stop the leak and prove the reporting before spending anything on ads. Everything here is a prerequisite for the other tiers &mdash; nothing is wasted if you move up later.</small></p>
+  </div>
+
+  <div class="tier rec">
+    <p class="name">Tier 2 &mdash; Growth Engine <span class="badge">RECOMMENDED</span></p>
+    <p class="amt">$2,750<small>/mo</small></p>
+    <p class="setup">+ $4,500 one-time setup</p>
+    <ul>
+      <li><b>Everything in Tier 1, plus:</b></li>
+      <li>Pillar 2 &mdash; cost estimator, condition landing pages, out-of-network guide, full qualification funnels</li>
+      <li>Pillar 3 &mdash; Meta and Google managed, 8&ndash;10 creatives in A/B cycles</li>
+      <li>Referral partner engine with automated loop-closure reporting</li>
+      <li>Pillar 4 &mdash; newsletter rebuild, segmented reactivation campaigns</li>
+      <li>AI-visibility content program</li>
+    </ul>
+    <table class="kv" style="font-size:13.5px;margin:12px 0 0">
+      <tr><td>Setup, once</td><td>$4,500</td></tr>
+      <tr><td>3 months at $2,750</td><td>$8,250</td></tr>
+      <tr><td>Recommended ad spend<br><small>$75/day from day 31, ~60 days</small></td><td>$4,500</td></tr>
+      <tr><td><b>First 90 days, all in</b></td><td><b>$17,250</b></td></tr>
+      <tr><td><b>Break-even</b></td><td><b>~4 new out-of-network patients a month</b></td></tr>
+    </table>
+    <p style="margin-top:12px"><small><b>Choose this if</b> the goal is the six-month goal you stated. This is the tier that actually fills Dr. Chekemian's schedule, because it does capture, conversion and demand generation at the same time.</small></p>
+  </div>
+
+  <div class="tier">
+    <p class="name">Tier 3 &mdash; Full System</p>
+    <p class="amt">$4,450<small>/mo</small></p>
+    <p class="setup">+ $6,500 one-time setup</p>
+    <ul>
+      <li><b>Everything in Tier 2, plus:</b></li>
+      <li>Second-location launch systems (your stated 12-month goal)</li>
+      <li>Wellness and maintenance program build &mdash; the other side of the hallway, done for you</li>
+      <li>Membership and recurring-revenue model design</li>
+      <li>Talk and event capture systems, venue partnership program</li>
+      <li>Brand consolidation across both domains and all social properties</li>
+      <li>Priority support, monthly strategy session</li>
+    </ul>
+    <table class="kv" style="font-size:13.5px;margin:12px 0 0">
+      <tr><td>Setup, once</td><td>$6,500</td></tr>
+      <tr><td>3 months at $4,450</td><td>$13,350</td></tr>
+      <tr><td>Recommended ad spend<br><small>$75/day from day 31, ~60 days</small></td><td>$4,500</td></tr>
+      <tr><td><b>First 90 days, all in</b></td><td><b>$24,350</b></td></tr>
+      <tr><td><b>Break-even</b></td><td><b>~5&ndash;6 new out-of-network patients a month</b></td></tr>
+    </table>
+    <p style="margin-top:12px"><small><b>Choose this if</b> you want the recovery and maintenance side built <em>while</em> the front end fills, rather than waiting until you have time &mdash; which, as you pointed out, is the catch-22.</small></p>
+  </div>
+</div>
+
+<h3>The math on the recommended tier</h3>
+
+<p>Using your own $1,500 out-of-network episode, and counting every dollar including ad spend:</p>
+
+<p class="big">$17,250 &divide; $1,500 = 11.5 new out-of-network episodes across the entire quarter.</p>
+
+<p><b>That is under four a month. Roughly one a week.</b> Or read straight off your price list, ignoring insurance altogether: an RFA is $1,200 single-side and $1,600 bilateral &mdash; <b>four additional RFA patients a month covers everything.</b></p>
+
+<p>And remember what section 8 established: closing the 18-visit-a-week gap on the days Dr. Chekemian already works takes somewhere between 7 and 13 new patients a month. <b>You need roughly a third to a half of that gap closed to cover the entire program. The rest of it is yours.</b></p>
+
+<h3>The terms</h3>
+
+<table class="kv">
+<tr><td><b>Term</b></td><td><b>90 days, then month to month.</b> No annual contract, no auto-renew, 30 days' notice. Give me one quarter to prove it, then decide every month after that.</td></tr>
+<tr><td><b>Ad spend</b></td><td><b>Itemized separately, and never marked up.</b> Paid directly to Meta and Google on your card, on your account. I recommend starting at <b>$75/day</b> &mdash; not $500 &mdash; with a hard cap you set. <b>Optimized weekly and changeable at your discretion at any time</b>, up or down, including to zero. We would only ever recommend an increase once the cost-per-booked-patient number justifies it, and never without your written approval.</td></tr>
+<tr><td><b>What is never charged</b></td><td>No per-patient amounts. No percentage of collections. No markup on your ad spend. Flat only &mdash; and that is deliberate: for a practice that bills Medicare, flat compensation is the clean arrangement, and performance-based marketing arrangements are the one structure I would never put in front of you. You should expect any firm you hire to be able to explain why it is compensated the way it is.</td></tr>
+<tr><td><b>Software and tooling</b></td><td>Included in the monthly investment at every tier. No separate platform charges appearing in month two.</td></tr>
+<tr><td><b>What stays in your name</b></td><td>Your Meta and Google ad accounts, your domain, your Google Business Profile, your phone number, and every patient and contact record we touch. Those are yours, in your name, from day one &mdash; and your patient data is exportable on request at any time.</td></tr>
+<tr><td><b>Past 90 days</b></td><td>I would rather say this than have you do the arithmetic yourself and wonder why I did not. Tier 2 continues at <b>$2,750/month plus your chosen ad spend</b> &mdash; around $5,000/month all in at the recommended cap. But you make that decision in <b>November, against three months of your own data</b>, not today against my forecast. If the cost per booked patient does not justify it by then, you should not continue, and I will say so first.</td></tr>
+</table>
+
+<h2 id="s10">10. Three findings we're handing you either way</h2>
+
+<p>These are yours whether we work together or not. Naming problems I don't sell the solution to is the fastest way I know to show you I'm not just pitching.</p>
+
+<div class="card">
+<h4>1. Your SoftWave pricing is leaving money on the table — and it's a pricing problem, not a systems problem</h4>
+<p>You're at $300 a session with no package and no introductory offer. The market largely runs $150–250 a session and uses a $49–79 intro session to open a six-to-twelve session course. Your structure asks for the highest single-session commitment in the market at the moment of maximum patient skepticism. A course-based structure with an intro session would likely raise both conversion and total revenue per patient. <b>That's strategy advice, it's free, and it isn't something OSG builds or charges for.</b></p>
+</div>
+
+<div class="card">
+<h4>2. Small things that are quietly costing you patients</h4>
+<ul>
+<li><b>Your bio still says you're not accepting new patients.</b> You told me on the call that's not really true. Anyone who lands on your page — including from a referral — reads that and leaves.</li>
+<li><b>Your posted hours disagree across three sources</b> — your own site, Google, and the Moorestown Business Association listing, which says Friday is "phones only 9am–4pm." Inconsistent hours drive missed and misdirected calls all by themselves.</li>
+<li><b>Your contact page still links "Schedule Appointments" to Elation</b>, an EMR you appear to have left. That's a dead end sitting on your highest-intent page.</li>
+<li><b>You have two live websites under two different brands.</b> Splits your search and AI presence exactly where it needs consolidating.</li>
+</ul>
+<p style="margin-bottom:0"><small>Jen can fix all four in an afternoon. If you'd rather we did, it's included in the setup at any tier — at no additional cost.</small></p>
+</div>
+
+<div class="card">
+<h4>3. Something you may not realize you're sitting on</h4>
+<p>The official SoftWave clinic locator returns no certified clinic in the Philadelphia area, and I couldn't find another South Jersey iovera provider. It's possible you hold something close to a monopoly on physician-delivered SoftWave and iovera in Burlington County — currently marketed by a part-time medical assistant across three inconsistently-named social accounts with no online booking and no intro offer. <b>I'd want to verify that before either of us builds a strategy on it</b>, but if it holds, it's the most defensible cash-pay position you own and it's essentially unmarketed.</p>
+</div>
+
+<h2 id="s11">11. The next step</h2>
+
+<p>Everything in this plan comes back to one sentence you said, and the reason I built it the way I did:</p>
+
+<blockquote>"I don't want to be busy. I want a business."<cite>Dr. Khanna, August 13</cite></blockquote>
+
+<p>Dr. Chekemian has 15&ndash;21 slots a week sitting empty on days she already works. September is your strongest quarter and it starts in eleven days. Every week we spend deciding is a week of that curve we build into instead of sell into.</p>
+
+<h3>Two things we need to decide together &mdash; not today, but soon</h3>
+
+<p>I'd rather name these than have them surface in month two.</p>
+
+<div class="glance">
+<div class="gl"><b>Who gets the cash patients?</b><span>You told me you're going fully cash before year end and that Dr. Chekemian has to keep taking insurance to keep the lights on. So when this system produces a strong out-of-network lead, which schedule does it land on? That's a real choice and it changes the targeting.</span></div>
+<div class="gl"><b>Can the front desk absorb the win?</b><span>Taking Dr. Chekemian from 8&ndash;10 a day to 15 is 50&ndash;80% more rooming, benefit checks and billing &mdash; and most of it lands on Jen. Worth deciding now whether success means another set of hands.</span></div>
+</div>
+
+<div class="cta">
+<p class="q">Which tier would you like to get started with?</p>
+
+<p>That's the only question left. Pick one and we set a start date today.</p>
+
+
+</div>
+
+<h3>The math on the recommended tier</h3>
+
+<p>Using your own $1,500 out-of-network episode, and counting every dollar including ad spend:</p>
+
+<p class="big">$17,250 &divide; $1,500 = 11.5 new out-of-network episodes across the entire quarter.</p>
+
+<p><b>That is under four a month. Roughly one a week.</b> Or read straight off your price list, ignoring insurance altogether: an RFA is $1,200 single-side and $1,600 bilateral &mdash; <b>four additional RFA patients a month covers everything.</b></p>
+
+<p>And remember what section 8 established: closing the 18-visit-a-week gap on the days Dr. Chekemian already works takes somewhere between 7 and 13 new patients a month. <b>You need roughly a third to a half of that gap closed to cover the entire program. The rest of it is yours.</b></p>
+
+<h3>The terms</h3>
+
+<table class="kv">
+<tr><td><b>Term</b></td><td><b>90 days, then month to month.</b> No annual contract, no auto-renew, 30 days' notice. Give me one quarter to prove it, then decide every month after that.</td></tr>
+<tr><td><b>Ad spend</b></td><td><b>Itemized separately, and never marked up.</b> Paid directly to Meta and Google on your card, on your account. I recommend starting at <b>$75/day</b> &mdash; not $500 &mdash; with a hard cap you set. <b>Optimized weekly and changeable at your discretion at any time</b>, up or down, including to zero. We would only ever recommend an increase once the cost-per-booked-patient number justifies it, and never without your written approval.</td></tr>
+<tr><td><b>What is never charged</b></td><td>No per-patient amounts. No percentage of collections. No markup on your ad spend. Flat only &mdash; and that is deliberate: for a practice that bills Medicare, flat compensation is the clean arrangement, and performance-based marketing arrangements are the one structure I would never put in front of you. You should expect any firm you hire to be able to explain why it is compensated the way it is.</td></tr>
+<tr><td><b>Software and tooling</b></td><td>Included in the monthly investment at every tier. No separate platform charges appearing in month two.</td></tr>
+<tr><td><b>What stays in your name</b></td><td>Your Meta and Google ad accounts, your domain, your Google Business Profile, your phone number, and every patient and contact record we touch. Those are yours, in your name, from day one &mdash; and your patient data is exportable on request at any time.</td></tr>
+<tr><td><b>Past 90 days</b></td><td>I would rather say this than have you do the arithmetic yourself and wonder why I did not. Tier 2 continues at <b>$2,750/month plus your chosen ad spend</b> &mdash; around $5,000/month all in at the recommended cap. But you make that decision in <b>November, against three months of your own data</b>, not today against my forecast. If the cost per booked patient does not justify it by then, you should not continue, and I will say so first.</td></tr>
+</table>
+
+<h2 id="s10">10. Three findings we're handing you either way</h2>
+
+<p>These are yours whether we work together or not. Naming problems I don't sell the solution to is the fastest way I know to show you I'm not just pitching.</p>
+
+<div class="card">
+<h4>1. Your SoftWave pricing is leaving money on the table — and it's a pricing problem, not a systems problem</h4>
+<p>You're at $300 a session with no package and no introductory offer. The market largely runs $150–250 a session and uses a $49–79 intro session to open a six-to-twelve session course. Your structure asks for the highest single-session commitment in the market at the moment of maximum patient skepticism. A course-based structure with an intro session would likely raise both conversion and total revenue per patient. <b>That's strategy advice, it's free, and it isn't something OSG builds or charges for.</b></p>
+</div>
+
+<div class="card">
+<h4>2. Small things that are quietly costing you patients</h4>
+<ul>
+<li><b>Your bio still says you're not accepting new patients.</b> You told me on the call that's not really true. Anyone who lands on your page — including from a referral — reads that and leaves.</li>
+<li><b>Your posted hours disagree across three sources</b> — your own site, Google, and the Moorestown Business Association listing, which says Friday is "phones only 9am–4pm." Inconsistent hours drive missed and misdirected calls all by themselves.</li>
+<li><b>Your contact page still links "Schedule Appointments" to Elation</b>, an EMR you appear to have left. That's a dead end sitting on your highest-intent page.</li>
+<li><b>You have two live websites under two different brands.</b> Splits your search and AI presence exactly where it needs consolidating.</li>
+</ul>
+<p style="margin-bottom:0"><small>Jen can fix all four in an afternoon. If you'd rather we did, it's included in the setup at any tier — at no additional cost.</small></p>
+</div>
+
+<div class="card">
+<h4>3. Something you may not realize you're sitting on</h4>
+<p>The official SoftWave clinic locator returns no certified clinic in the Philadelphia area, and I couldn't find another South Jersey iovera provider. It's possible you hold something close to a monopoly on physician-delivered SoftWave and iovera in Burlington County — currently marketed by a part-time medical assistant across three inconsistently-named social accounts with no online booking and no intro offer. <b>I'd want to verify that before either of us builds a strategy on it</b>, but if it holds, it's the most defensible cash-pay position you own and it's essentially unmarketed.</p>
+</div>
+
+<h2 id="s11">11. The next step</h2>
+
+<p>Everything in this plan comes back to one sentence you said, and the reason I built it the way I did:</p>
+
+<blockquote>"I don't want to be busy. I want a business."<cite>Dr. Khanna, August 13</cite></blockquote>
+
+<p>Dr. Chekemian has 15&ndash;21 slots a week sitting empty on days she already works. September is your strongest quarter and it starts in eleven days. Every week we spend deciding is a week of that curve we build into instead of sell into.</p>
+
+<h3>Two things we need to decide together &mdash; not today, but soon</h3>
+
+<p>I'd rather name these than have them surface in month two.</p>
+
+<div class="glance">
+<div class="gl"><b>Who gets the cash patients?</b><span>You told me you're going fully cash before year end and that Dr. Chekemian has to keep taking insurance to keep the lights on. So when this system produces a strong out-of-network lead, which schedule does it land on? That's a real choice and it changes the targeting.</span></div>
+<div class="gl"><b>Can the front desk absorb the win?</b><span>Taking Dr. Chekemian from 8&ndash;10 a day to 15 is 50&ndash;80% more rooming, benefit checks and billing &mdash; and most of it lands on Jen. Worth deciding now whether success means another set of hands.</span></div>
+</div>
+
+<div class="cta">
+<p class="q">Which tier would you like to get started with?</p>
+
+<p>That's the only question left. Pick one and we set a start date today.</p>
+
+<div class="pick">
+  <a class="pk" href="#s9">
+    <span class="t">Tier 1 &mdash; Foundation</span>
+    <span class="d">Stop the leak and prove the reporting first. No ad spend. <b>$2,500 setup + $1,850/mo.</b></span>
+  </a>
+  <a class="pk" href="#s9">
+    <span class="t">Tier 2 &mdash; Growth Engine</span>
+    <span class="d">The one that fills her schedule. Capture, conversion and demand at the same time. <b>$4,500 setup + $2,750/mo</b>, plus ad spend you control.</span>
+  </a>
+  <a class="pk" href="#s9">
+    <span class="t">Tier 3 &mdash; Full System</span>
+    <span class="d">Build the other side of the hallway <em>while</em> the front end fills. <b>$6,500 setup + $4,450/mo</b>, plus ad spend you control.</span>
+  </a>
+</div>
+
+<h3 style="font-size:15px;margin:20px 0 8px">What happens the moment you say yes</h3>
+<ol style="margin-bottom:6px">
+<li><b>We agree the three numbers</b> &mdash; new-patient call volume, Dr. Chekemian's real fill rate, and what an average filled visit is worth. I'll run the section 8 calculator live in front of you and we'll look at the real answer together.</li>
+<li><b>The BAA is signed</b> before anything touches patient information.</li>
+<li><b>We book your 90 minutes</b> &mdash; and if you have the time right after this call, we can start it today.</li>
+<li><b>Foundation work begins September 1</b>, live and optimizing into the strongest quarter you have.</li>
+</ol>
+
+<p style="margin-bottom:0"><b>And if a pillar doesn't fit, say so and it comes out.</b> You know your practice, your patients, and your regulatory environment better than I do. This plan is a starting position, not a take-it-or-leave-it.</p>
+</div>
+
+<hr>
+
+<p class="src"><b>Sources for every claim above.</b><br>
+<b>Regulatory:</b> <a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1320a-7a&num=0&edition=prelim">42 U.S.C. §1320a-7a(a)(5)</a> · <a href="https://oig.hhs.gov/documents/special-advisory-bulletins/887/OIG-Policy-Statement-Gifts-of-Nominal-Value.pdf">OIG nominal value policy statement, Dec 2016</a> · <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.501">45 CFR §164.501</a> · <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/marketing/index.html">HHS OCR marketing guidance</a> · <a href="https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/manasa/index.html">OCR — Manasa Health Center, $30,000</a> · <a href="https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/elite/index.html">OCR — Elite Dental Associates, $10,000</a> · <a href="https://www.hhs.gov/press-room/ocr-settles-hipaa-with-cadia-healthcare-facilities.html">OCR — Cadia Healthcare, $182,000, Sept 2025</a> · <a href="https://www.hhs.gov/hipaa/for-professionals/faq/2077/can-a-csp-be-considered-to-be-a-conduit-like-the-postal-service-and-therefore-not-a-business%20associate-that-must-comply-with-the-hipaa-rules/index.html">OCR on the conduit exception</a> · <a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers">FTC — Consumer Reviews Rule Q&amp;A</a> · <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465">16 CFR Part 465</a> · <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200">47 CFR §64.1200</a> · <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/hipaa-online-tracking/index.html">HHS OCR online tracking guidance</a> · <a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising">FTC v. GoodRx</a> · <a href="https://www.ftc.gov/news-events/news/press-releases/2023/07/ftc-gives-final-approval-order-banning-betterhelp-sharing-sensitive-health-data-advertising">FTC v. BetterHelp</a><br>
+<b>Ad platforms:</b> <a href="https://transparency.meta.com/policies/ad-standards/objectionable-content/personal-attributes/">Meta — Personal Attributes standard</a> · <a href="https://support.google.com/adspolicy/answer/176031">Google — healthcare and medicines policy</a> · <a href="https://support.google.com/adspolicy/answer/143465">Google — personalized advertising policy</a><br>
+<b>Benchmarks:</b> <a href="https://journals.sagepub.com/doi/10.1177/23259671251387345">Orthopaedic Journal of Sports Medicine, 2025 — 15.1% of business-hours calls to 523 sports medicine clinics never reached a live representative</a> · <a href="https://arxiv.org/abs/2311.09735">Aggarwal et al., KDD 2024 — Generative Engine Optimization</a> · <a href="https://www.brightlocal.com/research/uncovering-chatgpt-search-sources/">BrightLocal — ChatGPT local search sources</a> · <a href="https://whitespark.ca/local-search-ranking-factors/">Whitespark Local Search Ranking Factors 2026</a> · <a href="https://www.brightlocal.com/research/local-consumer-review-survey/">BrightLocal Local Consumer Review Survey 2026</a> · <a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central — AI features (no llms.txt support)</a> · <a href="https://www.healthgrades.com/physician/dr-beth-chekemian-xvy6m">Healthgrades — Dr. Chekemian, 3.7/5</a></p>
+
+<p class="src"><b>Stated as estimates, not measurements.</b> Every dollar figure in sections 8 and 9 is built from Dr. Khanna's own stated numbers ($100 vs $1,500; 8–10 patients/day against a 15/day capacity; 3 days/week; six to twelve months of roughly monthly visits) and the practice's published cash price list. <b>Deliberately not asserted:</b> the average value of a filled visit across the practice's real payer mix — three illustrative blends are shown instead, and the correct figure is Dr. Khanna's to supply. The 48-working-week year, the six-to-twelve visits per episode range, and the assumption that newly filled slots convert similarly to current ones are Jacob's assumptions and are flagged as such. Ad spend is modeled at 60 days within the first 90, consistent with the section 5 calendar. New-patient call volume and Dr. Chekemian's precise current fill rate were not available and should be confirmed before any figure here is treated as firm. The SoftWave market-position observation in section 10 is explicitly unverified.</p>
+
+<p class="src" style="margin-top:20px"><b>Jacob Grant</b> · OSG Systems · Optimize. Scale. Grow.<br>
+Prepared for Dr. Malini Khanna and Jennifer &middot; revised Thursday, August 20, 2026.</p>
+
+</div>
+</body>
+</html>
